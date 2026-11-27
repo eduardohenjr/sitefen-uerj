@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import logo from '../assets/logo.png';
+import Logo from './Logo';
 import { formatDate } from '../lib/format';
 import type { NewsItem } from '../types';
 
@@ -13,8 +13,8 @@ function Thumb({ item, className }: { item: NewsItem; className: string }) {
     return <img src={item.featuredImage} alt="" loading="lazy" className={`${className} object-cover`} />;
   }
   return (
-    <div className={`${className} flex items-center justify-center bg-gradient-to-br from-navy-800 to-navy-950`}>
-      <img src={logo} alt="" className="h-10 w-10 object-contain opacity-60" />
+    <div className={`${className} flex items-center justify-center bg-navy-50`}>
+      <Logo variant="dark" className="h-10 w-10 opacity-40" />
     </div>
   );
 }

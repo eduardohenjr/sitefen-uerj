@@ -1,4 +1,4 @@
-import logo from '../assets/logo.png';
+import Logo from './Logo';
 import type { Tab } from '../types';
 
 interface FooterProps {
@@ -14,8 +14,8 @@ export default function Footer({ onNavigate }: FooterProps) {
       <div className="container-page grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="flex items-center gap-3.5">
-            <span className="flex h-12 w-12 items-center justify-center rounded-md bg-navy-800">
-              <img src={logo} alt="" className="h-8 w-8 object-contain" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-md bg-white p-2">
+              <Logo variant="dark" className="h-full w-full" />
             </span>
             <div className="leading-tight">
               <p className="font-serif text-lg font-semibold text-white">Faculdade de Engenharia</p>

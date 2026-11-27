@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, Menu, X } from 'lucide-react';
-import logo from '../assets/logo.png';
+import Logo from './Logo';
 import type { Tab } from '../types';
 
 const navItems: { id: Tab; label: string }[] = [
@@ -66,9 +66,7 @@ export default function Header({ currentTab, onNavigate }: HeaderProps) {
             className="group flex items-center gap-3.5 text-left"
             aria-label="Faculdade de Engenharia UERJ - ir para o início"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-navy-900 ring-1 ring-navy-900/10">
-              <img src={logo} alt="" className="h-8 w-8 object-contain" />
-            </span>
+            <Logo variant="dark" className="h-12 w-12 shrink-0" />
             <span className="leading-tight">
               <span className="block font-serif text-lg font-semibold tracking-tight text-navy-950 sm:text-xl">
                 Faculdade de Engenharia

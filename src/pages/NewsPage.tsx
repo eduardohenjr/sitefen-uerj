@@ -17,10 +17,10 @@ interface NewsPageProps {
 
 const filters = [
   { id: 'all', label: 'Todas' },
-  { id: 'secfen', label: 'SECFEN / Administrativo' },
+  { id: 'secfen', label: 'Administrativo' },
   { id: 'conc', label: 'Concursos' },
-  { id: 'curso', label: 'Cursos e graduação' },
-  { id: 'evento', label: 'Eventos e seminários' },
+  { id: 'curso', label: 'Cursos' },
+  { id: 'evento', label: 'Eventos' },
   { id: 'estag', label: 'Estágios e bolsas' },
 ];
 
@@ -40,44 +40,46 @@ export default function NewsPage({
         eyebrow="Comunicação"
         title="Notícias e comunicados"
         description="Publicações oficiais, editais e registros da Faculdade de Engenharia."
-      >
-        <div className="relative max-w-md">
-          <label htmlFor="busca-noticias" className="sr-only">Buscar notícias</label>
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-          <input
-            id="busca-noticias"
-            type="search"
-            placeholder="Buscar no acervo"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full rounded-md border-0 bg-white py-3 pl-11 pr-4 text-sm text-navy-950 placeholder:text-slate-400"
-          />
-        </div>
-      </PageHeader>
+      />
 
-      <div className="container-page py-12">
-        <div role="group" aria-label="Filtrar por categoria" className="flex flex-wrap gap-2">
-          {filters.map((cat) => {
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onCategoryChange(cat.id)}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
-                  active
-                    ? 'border-navy-900 bg-navy-900 text-white'
-                    : 'border-navy-200 bg-white text-navy-800 hover:border-navy-400'
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
+      <div className="container-page py-8 sm:py-10">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div role="group" aria-label="Filtrar por categoria" className="flex flex-wrap gap-2">
+            {filters.map((cat) => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onCategoryChange(cat.id)}
+                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                    active
+                      ? 'border-navy-900 bg-navy-900 text-white'
+                      : 'border-navy-200 bg-white text-navy-800 hover:border-navy-400'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full lg:w-72">
+            <label htmlFor="busca-noticias" className="sr-only">Buscar notícias</label>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+            <input
+              id="busca-noticias"
+              type="search"
+              placeholder="Buscar no acervo"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className="w-full rounded-md border border-navy-200 bg-white py-2.5 pl-10 pr-4 text-sm text-navy-950 placeholder:text-slate-500 focus:border-navy-500"
+            />
+          </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <StateMessage loading={loading} error={error} loadingText="Carregando notícias..." />
           {!loading && !error && (
             <>

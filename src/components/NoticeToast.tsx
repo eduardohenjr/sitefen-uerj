@@ -31,22 +31,22 @@ export default function NoticeToast({ id, title, text, actionLabel = 'Ver detalh
     <aside
       role="status"
       aria-label="Aviso"
-      className="notice-in absolute inset-x-4 top-20 z-40 rounded-lg border border-navy-100 border-l-4 border-l-gold-500 bg-white p-3 shadow-lift sm:inset-x-auto sm:right-6 sm:top-28 sm:w-96 sm:p-4"
+      className="notice-in absolute inset-x-4 top-20 z-40 rounded-lg border border-white/10 border-l-4 border-l-gold-500 bg-navy-900/85 p-3 text-white shadow-lift backdrop-blur-md sm:inset-x-auto sm:right-6 sm:top-28 sm:w-96 sm:p-4"
     >
       <button
         type="button"
         onClick={dismiss}
         aria-label="Fechar aviso"
-        className="absolute right-1.5 top-1.5 flex h-9 w-9 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-navy-50 hover:text-navy-950"
+        className="absolute right-1.5 top-1.5 flex h-9 w-9 items-center justify-center rounded-md text-navy-200 transition-colors hover:bg-white/10 hover:text-white"
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>
 
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-600 max-sm:hidden">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-300 max-sm:hidden">
         <Bell className="h-3 w-3" aria-hidden="true" /> Aviso
       </p>
-      <p className="pr-8 font-serif text-[0.95rem] font-semibold leading-snug text-navy-950 max-sm:line-clamp-2 sm:mt-1.5 sm:text-base">{title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600 max-sm:hidden">{text}</p>
+      <p className="pr-8 font-serif text-[0.95rem] font-semibold leading-snug text-white max-sm:line-clamp-2 sm:mt-1.5 sm:text-base">{title}</p>
+      <p className="mt-1 text-sm leading-relaxed text-navy-100 max-sm:hidden">{text}</p>
       {onAction && (
         <button
           type="button"
@@ -54,7 +54,7 @@ export default function NoticeToast({ id, title, text, actionLabel = 'Ver detalh
             onAction();
             dismiss();
           }}
-          className="link-arrow mt-1.5 sm:mt-3"
+          className="link-arrow mt-1.5 !text-gold-300 hover:!text-white sm:mt-3"
         >
           {actionLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>

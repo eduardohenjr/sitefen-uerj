@@ -37,7 +37,7 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, description, children }: PageHeaderProps) {
   return (
     <section className="bg-navy-900 text-white">
-      <div className="container-page py-12 sm:py-20">
+      <div className="container-page py-10 sm:py-14">
         <p className="eyebrow !text-gold-400">{eyebrow}</p>
         <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight !text-white sm:text-5xl">{title}</h1>
         {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy-200 sm:mt-5 sm:text-lg">{description}</p>}

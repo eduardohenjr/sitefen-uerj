@@ -27,7 +27,7 @@ export default function NewsCard({ item, onOpen }: NewsCardProps) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-5">
         <p className="flex flex-wrap items-center gap-x-3 text-xs text-slate-500">
-          <span className="font-semibold uppercase tracking-wider text-gold-600">{item.categoryLabel}</span>
+          <span className="font-semibold uppercase tracking-wider text-gold-700">{item.categoryLabel}</span>
           <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
         </p>
         <h3 className="mt-1.5 line-clamp-3 font-serif text-base font-semibold leading-snug text-navy-950 sm:mt-2.5 sm:text-lg">

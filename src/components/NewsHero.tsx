@@ -36,6 +36,7 @@ export default function NewsHero({ featured, onOpenNews, onNavigate, onScrollDow
             key={photo.url}
             src={photoUrl(photo.url, photoWidth)}
             alt=""
+            style={photo.focus ? { objectPosition: photo.focus } : undefined}
             loading={i === 0 ? 'eager' : 'lazy'}
             className={`absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] transition-opacity duration-[1500ms] sm:blur-[3px] ${
               i === current ? 'opacity-100' : 'opacity-0'
@@ -55,7 +56,7 @@ export default function NewsHero({ featured, onOpenNews, onNavigate, onScrollDow
             <p className="eyebrow !text-gold-400">
               {featured.categoryLabel} · <time dateTime={featured.publishedAt}>{formatDate(featured.publishedAt)}</time>
             </p>
-            <h2 className="mt-4 line-clamp-6 hyphens-auto break-words text-2xl font-semibold leading-tight tracking-tight !text-white sm:line-clamp-4 sm:text-4xl sm:leading-[1.12] xl:text-5xl">
+            <h2 className="mt-4 line-clamp-6 hyphens-auto break-words text-2xl font-semibold leading-tight tracking-tight !text-white sm:line-clamp-4 sm:text-3xl sm:leading-[1.15] lg:text-4xl">
               {featured.title}
             </h2>
             <p className="mt-5 line-clamp-2 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">{featured.summary}</p>

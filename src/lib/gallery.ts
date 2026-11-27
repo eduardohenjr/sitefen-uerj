@@ -4,6 +4,8 @@ export interface GalleryPhoto {
   url: string;
   alt?: string;
   credit?: string;
+  // Ponto da foto que deve permanecer visível ao recortar, no formato CSS object-position (ex.: "70% 30%").
+  focus?: string;
 }
 
 // Qualquer processo externo (script agendado, função serverless...) pode gerar esse JSON a partir do Google Fotos.

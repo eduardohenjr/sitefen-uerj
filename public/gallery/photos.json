@@ -1,0 +1,20 @@
+{
+    "source": "placeholder",
+    "photos": [
+        {
+            "url": "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1920&q=80",
+            "alt": "Prédio universitário",
+            "credit": "Unsplash (provisória)"
+        },
+        {
+            "url": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80",
+            "alt": "Atividade de laboratório de engenharia",
+            "credit": "Unsplash (provisória)"
+        },
+        {
+            "url": "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1920&q=80",
+            "alt": "Estudantes de engenharia em atividade prática",
+            "credit": "Unsplash (provisória)"
+        }
+    ]
+}

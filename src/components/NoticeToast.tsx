@@ -31,7 +31,7 @@ export default function NoticeToast({ id, title, text, actionLabel = 'Ver detalh
     <aside
       role="status"
       aria-label="Aviso"
-      className="notice-in fixed inset-x-4 bottom-4 z-40 rounded-lg border border-navy-100 border-l-4 border-l-gold-500 bg-white p-4 shadow-lift sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-96"
+      className="notice-in fixed inset-x-4 top-24 z-40 rounded-lg border border-navy-100 border-l-4 border-l-gold-500 bg-white p-4 shadow-lift sm:inset-x-auto sm:right-6 sm:top-28 sm:w-96"
     >
       <button
         type="button"

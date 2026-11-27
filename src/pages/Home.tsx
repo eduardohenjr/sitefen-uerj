@@ -1,10 +1,9 @@
 import { ArrowRight, FlaskConical, GraduationCap } from 'lucide-react';
-import CircuitHero from '../components/CircuitHero';
 import DepartmentCard from '../components/DepartmentCard';
 import NewsCard from '../components/NewsCard';
+import NewsHero from '../components/NewsHero';
 import Reveal from '../components/Reveal';
 import { SectionHeading, StateMessage } from '../components/Section';
-import { formatDate } from '../lib/format';
 import type { Department, NewsItem, Tab } from '../types';
 
 interface HomeProps {
@@ -30,7 +29,7 @@ export default function Home({
   onOpenNews,
   onOpenDepartment,
 }: HomeProps) {
-  const featured = news.find((n) => n.isHero && n.featuredImage);
+  const featured = news.find((n) => n.isHero) ?? news[0];
   const latest = news.filter((n) => n.id !== featured?.id).slice(0, 3);
 
   const scrollToNews = () => {
@@ -39,22 +38,8 @@ export default function Home({
 
   return (
     <>
-      {/* Hero */}
-      <CircuitHero departments={departments} onOpen={onOpenDepartment} onScrollDown={scrollToNews}>
-        <Reveal delay={150}>
-          <p className="eyebrow !text-gold-400">Faculdade de Engenharia · UERJ</p>
-        </Reveal>
-        <Reveal delay={300}>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight !text-white sm:text-5xl lg:text-6xl">
-            Engenharia pública de <span className="text-gold-300">excelência</span>.
-          </h1>
-        </Reveal>
-        <Reveal delay={450}>
-          <button type="button" className="btn-gold mt-8" onClick={() => onNavigate('departments')}>
-            Explorar departamentos <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </Reveal>
-      </CircuitHero>
+      {/* Hero: a notícia em destaque é a primeira coisa da página */}
+      <NewsHero featured={featured} onOpenNews={onOpenNews} onNavigate={onNavigate} onScrollDown={scrollToNews} />
 
       {/* Notícias */}
       <section className="container-page pt-20 sm:pt-28" aria-labelledby="titulo-noticias">
@@ -69,33 +54,6 @@ export default function Home({
         </Reveal>
         <div className="mt-10 space-y-6">
           <StateMessage loading={newsLoading} error={newsError} loadingText="Carregando notícias..." />
-          {featured && (
-            <Reveal>
-              <article className="group relative overflow-hidden rounded-lg bg-navy-950 shadow-card">
-                <img
-                  src={featured.featuredImage}
-                  alt=""
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.03] sm:aspect-[16/8] lg:aspect-[21/8]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" aria-hidden="true" />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-9">
-                  <p className="eyebrow !text-gold-400">
-                    Em destaque · <time dateTime={featured.publishedAt}>{formatDate(featured.publishedAt)}</time>
-                  </p>
-                  <h3 className="mt-2 line-clamp-3 max-w-3xl font-serif text-xl font-semibold leading-snug !text-white sm:text-3xl">
-                    <button
-                      type="button"
-                      onClick={() => onOpenNews(featured)}
-                      className="text-left after:absolute after:inset-0 after:content-['']"
-                    >
-                      {featured.title}
-                    </button>
-                  </h3>
-                </div>
-              </article>
-            </Reveal>
-          )}
           {!newsLoading && !newsError && (
             <div className="grid gap-6 md:grid-cols-3">
               {latest.map((item, i) => (

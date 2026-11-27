@@ -89,7 +89,7 @@ export default function NewsPage({
                   Nenhuma notícia encontrada para os critérios selecionados.
                 </div>
               ) : (
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                   {news.map((item, i) => (
                     <Reveal key={item.id} delay={(i % 3) * 90}>
                       <NewsCard item={item} onOpen={onOpenNews} />

@@ -12,6 +12,24 @@ const GALLERY_URL = import.meta.env.VITE_GALLERY_URL ?? '/gallery/photos.json';
 const REFRESH_MS = 10 * 60 * 1000;
 const MAX_PHOTOS = 10;
 
+// Pede a largura certa à origem: o Google Fotos usa o sufixo "=w1080" e o Unsplash o parâmetro "w".
+export function photoUrl(url: string, width: number): string {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.endsWith('googleusercontent.com')) {
+      const base = url.includes('=') ? url.slice(0, url.lastIndexOf('=')) : url;
+      return `${base}=w${width}`;
+    }
+    if (parsed.searchParams.has('w')) {
+      parsed.searchParams.set('w', String(width));
+      return parsed.toString();
+    }
+  } catch {
+    // URL inválida: usa como veio.
+  }
+  return url;
+}
+
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {

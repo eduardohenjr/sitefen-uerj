@@ -55,7 +55,7 @@ export default function Home({
         <div className="mt-10 space-y-6">
           <StateMessage loading={newsLoading} error={newsError} loadingText="Carregando notícias..." />
           {!newsLoading && !newsError && (
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-3 sm:gap-6 md:grid-cols-3">
               {latest.map((item, i) => (
                 <Reveal key={item.id} delay={i * 120}>
                   <NewsCard item={item} onOpen={onOpenNews} />

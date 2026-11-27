@@ -31,7 +31,7 @@ export default function NoticeToast({ id, title, text, actionLabel = 'Ver detalh
     <aside
       role="status"
       aria-label="Aviso"
-      className="notice-in fixed inset-x-4 top-24 z-40 rounded-lg border border-navy-100 border-l-4 border-l-gold-500 bg-white p-4 shadow-lift sm:inset-x-auto sm:right-6 sm:top-28 sm:w-96"
+      className="notice-in absolute inset-x-4 top-20 z-40 rounded-lg border border-navy-100 border-l-4 border-l-gold-500 bg-white p-3 shadow-lift sm:inset-x-auto sm:right-6 sm:top-28 sm:w-96 sm:p-4"
     >
       <button
         type="button"
@@ -42,11 +42,11 @@ export default function NoticeToast({ id, title, text, actionLabel = 'Ver detalh
         <X className="h-4 w-4" aria-hidden="true" />
       </button>
 
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-600">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold-600 max-sm:hidden">
         <Bell className="h-3 w-3" aria-hidden="true" /> Aviso
       </p>
-      <p className="mt-1.5 pr-8 font-serif text-base font-semibold leading-snug text-navy-950">{title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
+      <p className="pr-8 font-serif text-[0.95rem] font-semibold leading-snug text-navy-950 max-sm:line-clamp-2 sm:mt-1.5 sm:text-base">{title}</p>
+      <p className="mt-1 text-sm leading-relaxed text-slate-600 max-sm:hidden">{text}</p>
       {onAction && (
         <button
           type="button"
@@ -54,7 +54,7 @@ export default function NoticeToast({ id, title, text, actionLabel = 'Ver detalh
             onAction();
             dismiss();
           }}
-          className="link-arrow mt-3"
+          className="link-arrow mt-1.5 sm:mt-3"
         >
           {actionLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
